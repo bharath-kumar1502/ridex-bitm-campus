@@ -1,0 +1,15 @@
+# Ignore build artifacts, dependencies, local env, and IDE/OS junk
+node_modules
+dist
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+*.local

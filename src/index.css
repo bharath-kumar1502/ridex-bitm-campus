@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-sidebar: #0B0E13;
+  --bg-canvas: #0F1218;
+  --bg-surface: #151A23;
+  --bg-raised: #1B212C;
+  --border-subtle: #232A36;
+  --divider: #1E2530;
+  --text-primary: #E6E9EF;
+  --text-secondary: #A3ABB8;
+  --text-tertiary: #6B7482;
+  --accent: #2F6FEB;
+  --accent-hover: #3C7BF2;
+  --accent-fg: #FFFFFF;
+  --accent-tint: rgba(47, 111, 235, 0.12);
+  --status-success: #2FB380;
+  --status-success-fg: #2FB380;
+  --status-success-tint: rgba(47, 179, 128, 0.12);
+  --status-warning: #D9A441;
+  --status-warning-fg: #D9A441;
+  --status-warning-tint: rgba(217, 164, 65, 0.12);
+  --status-danger: #E5484D;
+  --status-danger-fg: #E5484D;
+  --status-danger-tint: rgba(229, 72, 77, 0.12);
+  --qr-bg: #FFFFFF;
+  --qr-fg: #101828;
+  --map-casing: #0B0E13;
+  --overlay-scrim: rgba(11, 14, 19, 0.72);
+  --scroll-thumb: rgba(163, 171, 184, 0.24);
+  --scroll-thumb-hover: rgba(163, 171, 184, 0.42);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg-sidebar: #FFFFFF;
+  --bg-canvas: #F6F7F9;
+  --bg-surface: #FFFFFF;
+  --bg-raised: #F1F3F6;
+  --border-subtle: #E4E7EC;
+  --divider: #E4E7EC;
+  --text-primary: #101828;
+  --text-secondary: #475467;
+  --text-tertiary: #667085;
+  --accent: #2F6FEB;
+  --accent-hover: #3C7BF2;
+  --accent-fg: #FFFFFF;
+  --accent-tint: rgba(47, 111, 235, 0.12);
+  --status-success: #2FB380;
+  --status-success-fg: #187953;
+  --status-success-tint: rgba(47, 179, 128, 0.12);
+  --status-warning: #D9A441;
+  --status-warning-fg: #9A6B16;
+  --status-warning-tint: rgba(217, 164, 65, 0.12);
+  --status-danger: #E5484D;
+  --status-danger-fg: #C42B31;
+  --status-danger-tint: rgba(229, 72, 77, 0.12);
+  --qr-bg: #FFFFFF;
+  --qr-fg: #101828;
+  --map-casing: #101828;
+  --overlay-scrim: rgba(16, 24, 40, 0.48);
+  --scroll-thumb: rgba(71, 84, 103, 0.22);
+  --scroll-thumb-hover: rgba(71, 84, 103, 0.38);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 20px;
+    user-select: none;
+    -webkit-user-select: none;
+    caret-color: transparent;
+  }
+
+  @media (max-width: 1023px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable='true'],
+  .select-text {
+    user-select: text;
+    -webkit-user-select: text;
+    caret-color: auto;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    letter-spacing: normal;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hover-surface:hover {
+      background-color: var(--bg-raised);
+    }
+    .hover-primary:hover {
+      background-color: var(--accent-hover);
+    }
+    .hover-border:hover {
+      border-color: var(--border-subtle);
+    }
+    .hover-text:hover {
+      color: var(--text-primary);
+    }
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 9999px;
+}
+
+@media (hover: hover) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-thumb-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* html5-qrcode cleaner container */
+#ridex-qr-reader {
+  border: none !important;
+}
+#ridex-qr-reader video {
+  border-radius: 8px;
+  object-fit: cover;
+}
+#ridex-qr-reader__dashboard_section_csr button {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+
+/* MapLibre styling bound to CSS variables */
+.maplibregl-map {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-canvas);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+
+/* Print ONLY the Security Gate QR code */
+@media print {
+  @page {
+    margin: 0;
+  }
+  html,
+  body {
+    background: var(--qr-bg) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #root {
+    display: none !important;
+  }
+  #ridex-print-qr-only {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--qr-bg) !important;
+  }
+}

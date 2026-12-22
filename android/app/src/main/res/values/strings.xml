@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RIDEX</string>
+    <string name="title_activity_main">RIDEX</string>
+    <string name="package_name">com.bitm.ridex</string>
+    <string name="custom_url_scheme">com.bitm.ridex</string>
+</resources>
