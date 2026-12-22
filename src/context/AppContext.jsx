@@ -1714,36 +1714,6 @@ export function AppProvider({ children }) {
     [state.users.student, addToast, pushNotification, ensureOnline]
   );
 
-  const refreshStudentFaceStatus = useCallback(async () => {
-    const student = state.users.student;
-    if (!student || !supabase) return null;
-    try {
-      const { data: row } = await supabase
-        .from('students')
-        .select('face_status, face_consent_at, id_card_photo_url')
-        .eq('id', student.id)
-        .maybeSingle();
-      if (!row) return null;
-      setState((prev) => ({
-        ...prev,
-        users: {
-          ...prev.users,
-          student: prev.users.student
-            ? {
-                ...prev.users.student,
-                faceStatus: row.face_status || prev.users.student.faceStatus || 'UNENROLLED',
-                faceConsentAt: row.face_consent_at || prev.users.student.faceConsentAt || null,
-                idCardPhotoUrl: row.id_card_photo_url || prev.users.student.idCardPhotoUrl || '',
-              }
-            : prev.users.student,
-        },
-      }));
-      return row;
-    } catch {
-      return null;
-    }
-  }, [state.users.student]);
-
   // Warden approves Hosteller pass -> unlocks Student's Gate QR for Security scan!
   const wardenApprovePass = useCallback(
     async (passId) => {
